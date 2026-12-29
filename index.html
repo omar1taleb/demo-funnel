@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>احسب تقدير تشطيب شقتك خلال دقيقة</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: #1e293b;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border: 1px solid #334155;
+    }
+    .badge {
+      display: inline-block;
+      background: #334155;
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 20px; line-height: 1.4; margin-bottom: 8px; }
+    p.sub { font-size: 14px; color: #94a3b8; margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; color: #e2e8f0; }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus { border-color: #22c55e; }
+    .btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #16a34a; }
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">نموذج توضيحي</span>
+    <h1>احسب تقدير تشطيب شقتك خلال دقيقة</h1>
+    <p class="sub">جاوب على 3 أسئلة سريعة ليوصل طلبك مرتباً ومجهزاً على واتساب.</p>
+
+    <form id="leadForm">
+      <label for="area">1. المساحة التقريبية</label>
+      <select id="area" required>
+        <option value="" disabled selected>اختر المساحة</option>
+        <option value="أقل من 100 م²">أقل من 100 م²</option>
+        <option value="من 100 إلى 180 م²">من 100 إلى 180 م²</option>
+        <option value="أكبر من 180 م²">أكبر من 180 م²</option>
+      </select>
+
+      <label for="location">2. المنطقة / المدينة</label>
+      <input type="text" id="location" placeholder="مثال: طرابلس / بيروت / جونيه" required />
+
+      <label for="timeline">3. موعد البدء / الجاهزية</label>
+      <select id="timeline" required>
+        <option value="" disabled selected>اختر الموعد</option>
+        <option value="خلال شهر (جاهز للبدء)">خلال شهر (جاهز للبدء)</option>
+        <option value="خلال 3 أشهر">خلال 3 أشهر</option>
+        <option value="استكشاف ومقارنة أسعار فقط">استكشاف ومقارنة أسعار فقط</option>
+      </select>
+
+      <button type="submit" class="btn">إرسال الملخص عبر واتساب</button>
+    </form>
+
+    <div class="note">بدون أي التزام — يفتح واتساب برسالة جاهزة للإرسال.</div>
+  </div>
+
+  <script>
+    // ======== CONFIG: عدّل هنا فقط لكل شركة ========
+    const CONFIG = {
+      companyName: "الشركة",
+      // رقم الواتساب بصيغة دولية بدون + أو مسافات (مثال لبنان: 96170123456)
+      whatsappNumber: "96171736279"
+    };
+    // ===============================================
+
+    document.getElementById("leadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const area = document.getElementById("area").value;
+      const location = document.getElementById("location").value.trim();
+      const timeline = document.getElementById("timeline").value;
+
+      const message =
+        `مرحباً ${CONFIG.companyName}،\n` +
+        `بدي تقدير مبدئي لتشطيب شقتي:\n` +
+        `• المساحة: ${area}\n` +
+        `• المنطقة: ${location}\n` +
+        `• الموعد: ${timeline}`;
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
